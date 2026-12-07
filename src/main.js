@@ -131,7 +131,10 @@ try{
 }catch {
   byId('viewport-error').hidden=false
   marker.hidden=true
+  for(const button of app.querySelectorAll('.view-controls button')) button.disabled=true
 }
+app.querySelector('[data-action="audio"]').setAttribute('aria-pressed','false')
+
 function notify(message,tone='info') {
   const toast=byId('toast')
   toast.dataset.tone=tone
@@ -157,7 +160,7 @@ function selectBlueprint(type) {
   blueprint=blueprint===type?null:type
   audio.play('select')
   render()
-  if(blueprint && matchMedia('(max-width: 719px)').matches){
+  if(blueprint && matchMedia('(max-width: 849px)').matches){
     byId('sector').parentElement.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})
   }
 }
@@ -248,6 +251,7 @@ function render() {
   byId('day-label').innerHTML=`轨道日 <b>${pad(state.day,3)}</b>`
   byId('cycle').parentElement.setAttribute('role','progressbar')
   byId('cycle').parentElement.setAttribute('aria-label','当前轨道日进度')
+  updateCycle()
   for(const b of app.querySelectorAll('[data-speed],[data-layer]')){
     const active=b.dataset.layer===state.layer || Number(b.dataset.speed)===state.speed
     b.classList.toggle('active',active)
@@ -335,6 +339,11 @@ window.addEventListener('keydown',event=>{
   const type=facilityTypes[Number(event.key)-1]
   if(type) selectBlueprint(type)
 })
+function updateCycle() {
+  const cycle=byId('cycle')
+  cycle.style.width=`\${state.phase*100}%`
+  cycle.parentElement.setAttribute('aria-valuenow',Math.round(state.phase*100))
+}
 let previous=performance.now()
 setInterval(()=>{
   const now=performance.now(),t=now-previous

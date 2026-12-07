@@ -309,7 +309,7 @@ export function createOrbit(canvas,{onSelect,onMarker}) {
     width=canvas.clientWidth
     height=canvas.clientHeight
     if(!width || !height) return
-    mobile=width<720
+    mobile=width<849
     const dpr=Math.min(window.devicePixelRatio,mobile?1.22:1.6)
     renderer.setPixelRatio(dpr)
     renderer.setSize(width,height,false)

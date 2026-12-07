@@ -134,7 +134,7 @@ main{padding:17px 28px 16px}
 .orbit-marker i{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border:1px solid #ffcf93;background:#a85e22;transform:rotate(45deg);box-shadow:0 0 17px #ffc17e}
 .orbit-marker span{position:absolute;top:9px;left:10px;border:1px solid #72543f;background:#241e1de8;color:#ffcf93;font:9px/1 var(--mono);letter-spacing:.08em;padding:5px 7px}
 .view-bottom{position:absolute;left:14px;right:14px;bottom:47px;z-index:3;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.coordinate{background:#0b1421a1;padding:6px 7px;font-size:9px}
+.coordinate{margin-left:239px;background:#0b1421a1;padding:6px 7px;font-size:9px}
 .view-controls{pointer-events:auto;gap:3px}
 .view-controls .icon-button{width:31px;height:30px;background:#101a28e0}
 .viewport-error{position:absolute;inset:43% 25% auto;text-align:center;font-size:13px;color:var(--cyan)}
@@ -195,6 +195,7 @@ dialog li{margin-bottom:8px}
   .workspace{grid-template-columns:188px minmax(0,1fr) 188px;padding-inline:9px}
   .panel-title span{font-size:8px}
   .telemetry-body,.sector-body{padding-inline:9px}
+  .coordinate{margin-left:195px}
   .card-info small{font-size:7px}
   .build-card{gap:0 5px;grid-template-columns:27px 1fr auto}
   .card-icon{height:28px;width:27px}
@@ -207,7 +208,7 @@ dialog li{margin-bottom:8px}
   .resource-amount{font-size:28px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:719px){
+@media(max-width:849px){
   .header{height:65px;padding:0 12px}
   .brand{gap:8px}
   .brand-symbol{width:34px;height:34px}
@@ -238,7 +239,7 @@ dialog li{margin-bottom:8px}
   .layers button{padding:7px 5px;gap:3px;font-size:9px}
   .layers button svg{width:12px;height:12px}
   .panels{grid-row:3;margin:0;align-self:stretch}
-  .sector-panel{grid-column:2}
+  .sector-panel{grid-column:2;scroll-margin-bottom:56px}
   .panel-title{padding:7px 5px;gap:4px}
   .panel-title h2{font-size:11px}
   .panel-title span{font-size:7px}
@@ -251,7 +252,7 @@ dialog li{margin-bottom:8px}
   .sector-nav button{gap:2px;font-size:9px;min-height:30px}
   .sector-nav button i{width:3px;height:3px}
   .view-bottom{left:6px;right:6px;bottom:42px}
-  .coordinate{font-size:8px;padding:4px;letter-spacing:0}
+  .coordinate{margin-left:0;font-size:8px;padding:4px;letter-spacing:0}
   .viewport-error{inset:43% 10% auto}
   .deck{margin-top:8px;padding:0 5px 6px}
   .deck-header{min-height:36px;gap:3px}
