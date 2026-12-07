@@ -1,0 +1,21 @@
+{
+  "name": "halo-ringworld",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "@fontsource/space-mono": "^5.2.8",
+    "lucide": "npm:lucide-static@^0.577.0",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
