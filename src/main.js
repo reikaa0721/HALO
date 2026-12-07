@@ -341,7 +341,7 @@ window.addEventListener('keydown',event=>{
 })
 function updateCycle() {
   const cycle=byId('cycle')
-  cycle.style.width=`\${state.phase*100}%`
+  cycle.style.width=state.phase*100+'%'
   cycle.parentElement.setAttribute('aria-valuenow',Math.round(state.phase*100))
 }
 let previous=performance.now()
@@ -364,8 +364,7 @@ setInterval(()=>{
     }
     if(state.logs[0]!==lastLog && state.logs[0].tone==='warn') audio.play('warn')
   }
-  byId('cycle').style.width=`${state.phase*100}%`
-  byId('cycle').parentElement.setAttribute('aria-valuenow',Math.round(state.phase*100))
+  updateCycle()
 },90)
 window.addEventListener('pagehide',save)
 document.addEventListener('visibilitychange',()=>{previous=performance.now();if(document.hidden) save()})
